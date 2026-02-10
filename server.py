@@ -6,7 +6,7 @@ mcp = FastMCP("HTML")
 
 
 @mcp.tool()
-def lire_page_web(url: str) -> str:
+def read_web_page(url: str) -> str:
     """
     Visit a URL, download the HTML, and extract the visible text.
     """
