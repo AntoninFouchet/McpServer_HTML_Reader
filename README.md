@@ -64,7 +64,7 @@ Add this block in the "mcp" section:
 
 ## 🎮 Usage
 
-Once configured (restart OpenCode if necessary), the agent will have access to the `lire_page_web` tool.
+Once configured (restart OpenCode if necessary), the agent will have access to the `read_web_page` tool.
 
 **Example prompts:**
 
