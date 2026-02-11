@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mon-super-agent"
+version = "0.1.0"
+description = "Un serveur MCP pour OpenCode"
+readme = "README.md"
+requires-python = ">=3.10"
+
+dependencies = [
+    "fastmcp",
+    "requests",
+    "beautifulsoup4"
+]
+
+[project.scripts]
+# "nom-de-la-commande = dossier.fichier:variable_mcp"
+start-html-reader = "HTML_Reader.server:mcp.run"
