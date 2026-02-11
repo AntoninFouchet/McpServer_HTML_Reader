@@ -64,27 +64,10 @@ Add this block in the "mcp" section:
 
 ## 🎮 Usage
 
-Once configured (restart OpenCode if necessary), the agent will have access to the `lire_page_web` tool.
+Once configured (restart OpenCode if necessary), the agent will have access to the `read_web_page` tool.
 
 **Example prompts:**
 
 - "Go to the URL https://example.com and summarize the content for me."
 - "Analyze the documentation at this address http://localhost:8000/docs.html and find the installation section."
 
-## 🛠 Troubleshooting
-
-If the server appears as "Disabled" or "Failed":
-
-1. Verify that the paths in `opencode.json` are correct and absolute.
-
-2. Make sure you have installed the dependencies in the `.venv`.
-
-3. Test the server manually in a terminal to see errors:
-
-```bash
-# Windows
-& ".\.venv\Scripts\python.exe" server.py
-
-# Mac/Linux
-./.venv/bin/python server.py
-```

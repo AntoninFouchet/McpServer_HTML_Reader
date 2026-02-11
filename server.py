@@ -6,37 +6,37 @@ mcp = FastMCP("HTML")
 
 
 @mcp.tool()
-def lire_page_web(url: str) -> str:
+def read_web_page(url: str) -> str:
     """
-    Visite une URL, télécharge le HTML et extrait le texte visible..
+    Visit a URL, download the HTML, and extract the visible text.
     """
     try:
-        # On se fait passer pour un vrai navigateur
+        # We pretend to be a real browser
         headers = {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
         }
 
-        # Téléchargement de la page
+        # Download the page
         response = requests.get(url, headers=headers, timeout=10)
-        response.raise_for_status()  # Lève une erreur si 404 ou 500
+        response.raise_for_status()  # Raises an error if 404 or 500
 
-        # Nettoyage
+        # Cleaning
         soup = BeautifulSoup(response.text, 'html.parser')
 
-        # On supprime les scripts et le style
+        # We remove the scripts and the style
         for script in soup(["script", "style"]):
             script.extract()
 
-        # 4. On récupère le texte propre
+        # We retrieve the clean text
         text = soup.get_text(separator=' ', strip=True)
 
-        # On limite la taille
-        return f"Contenu de {url} :\n\n{text[:8000]}..."
+        # We limit the size
+        return f"Contents of {url} :\n\n{text[:8000]}..."
 
     except requests.exceptions.RequestException as e:
-        return f"Erreur lors de l'accès à la page : {str(e)}"
+        return f"Error accessing page : {str(e)}"
     except Exception as e:
-        return f"Erreur inattendue : {str(e)}"
+        return f"Unexpected error : {str(e)}"
 
 
 if __name__ == "__main__":
